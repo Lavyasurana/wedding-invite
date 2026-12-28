@@ -1,5 +1,7 @@
 /* ==========================================================================
-   RIDHI & BHAVESH — ROYAL PALACE WEDDING INVITATION INTERACTIVITY
+   RIDHI & BHAVESH — ROYAL INDIAN WEDDING INVITATION
+   Reusable Components: DecorativeSectionHeading, EventDetailsPage,
+   CouplePhotoFrame / GalleryPhotoFrame, RSVPLayout, InvitationPageLayout
    ========================================================================== */
 
 if ('scrollRestoration' in history) {
@@ -8,85 +10,61 @@ if ('scrollRestoration' in history) {
 
 document.addEventListener('DOMContentLoaded', () => {
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  injectMughalArchFrames();
-  injectMetaIcons();
-  injectRoyalDividers();
+  renderDecorativeSectionHeadings();
+  renderEventArchFrames();
+  renderMetaIcons();
+  renderGalleryPhotoFrame();
   prepareHeroNames();
   initGateAndCurtains();
   initFallingPetals();
   initScratchHeart();
   initSaveTheDateICS();
   initCountdown();
-  initEditorialLightbox();
   initRSVP();
   initMapModal();
   initBlessings();
   initAutoScroll();
   initMusicPlayer();
-  initPremiumAtmosphere();
 });
 
 const PASTEL_BUTTERFLY_SVG = `
-  <svg viewBox="0 0 40 36" width="26" height="24" aria-hidden="true">
-    <path d="M20,16 C14,4 3,4 4,14 C5,20 13,21 20,18 Z" fill="#E8C9C0" stroke="#A88955" stroke-width="0.9" />
-    <path d="M20,16 C26,4 37,4 36,14 C35,20 27,21 20,18 Z" fill="#E8C9C0" stroke="#A88955" stroke-width="0.9" />
-    <path d="M20,19 C14,21 7,26 10,31 C13,34 18,28 20,21 Z" fill="#FAF7F0" stroke="#C6A46C" stroke-width="0.8" />
-    <path d="M20,19 C26,21 33,26 30,31 C27,34 22,28 20,21 Z" fill="#FAF7F0" stroke="#C6A46C" stroke-width="0.8" />
-    <line x1="20" y1="11" x2="20" y2="26" stroke="#A88955" stroke-width="1.3" stroke-linecap="round" />
+  <svg viewBox="0 0 40 36" width="24" height="22" aria-hidden="true">
+    <path d="M20,16 C14,4 3,4 4,14 C5,20 13,21 20,18 Z" fill="#E8C9C0" stroke="#B49A73" stroke-width="0.8" />
+    <path d="M20,16 C26,4 37,4 36,14 C35,20 27,21 20,18 Z" fill="#E8C9C0" stroke="#B49A73" stroke-width="0.8" />
+    <path d="M20,19 C14,21 7,26 10,31 C13,34 18,28 20,21 Z" fill="#FAF7F0" stroke="#C6A46C" stroke-width="0.7" />
+    <path d="M20,19 C26,21 33,26 30,31 C27,34 22,28 20,21 Z" fill="#FAF7F0" stroke="#C6A46C" stroke-width="0.7" />
+    <line x1="20" y1="11" x2="20" y2="26" stroke="#B49A73" stroke-width="1.2" stroke-linecap="round" />
   </svg>
 `;
 
 /* --------------------------------------------------------------------------
-   1. CUSPED MUGHAL ARCH FRAMES & MANDALA WATERMARKS
+   COMPONENT: DecorativeSectionHeading
    -------------------------------------------------------------------------- */
-function injectMughalArchFrames() {
+function renderDecorativeSectionHeadings() {
+  document.querySelectorAll('.decorative-heading').forEach((el) => {
+    const eyebrow = el.dataset.eyebrow || '';
+    const title = el.dataset.title || '';
+    el.innerHTML = `
+      <p class="section-eyebrow">${eyebrow}</p>
+      <h2 class="section-script-title">${title}</h2>
+    `;
+  });
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: EventDetailsPage & RSVPLayout Thin 1px Double Gold Arch Frames
+   -------------------------------------------------------------------------- */
+function renderEventArchFrames() {
   const cards = document.querySelectorAll('.mughal-arch-card');
   const svgMarkup = `
     <svg class="arch-svg-frame" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true">
       <path d="M200,8 Q228,36 276,42 Q314,70 356,76 Q388,108 388,154 L388,542 Q388,552 378,552 L22,552 Q12,552 12,542 L12,154 Q12,108 44,76 Q86,70 124,42 Q172,36 200,8 Z"
-            fill="rgba(250, 247, 240, 0.54)" stroke="#C6A46C" stroke-width="1.8" vector-effect="non-scaling-stroke" />
-      <path d="M200,15 Q226,41 273,47 Q310,74 350,80 Q381,111 381,156 L381,537 Q381,545 373,545 L27,545 Q19,545 19,537 L19,156 Q19,111 50,80 Q90,74 127,47 Q174,41 200,15 Z"
-            fill="none" stroke="#E5D7BE" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-      <path d="M200,22 Q224,46 270,52 Q306,78 345,84 Q374,114 374,158 L374,532 Q374,538 368,538 L32,538 Q26,538 26,532 L26,158 Q26,114 55,84 Q94,78 130,52 Q176,46 200,22 Z"
-            fill="none" stroke="#C6A46C" stroke-width="0.9" stroke-opacity="0.7" vector-effect="non-scaling-stroke" />
-    </svg>
-    <svg class="card-floral-corners" viewBox="0 0 360 500" preserveAspectRatio="none" aria-hidden="true">
-      <!-- Delicate romantic rosebud & leaf corner flourishes -->
-      <g fill="none" stroke="#C6A46C" stroke-opacity="0.35" stroke-width="1.1">
-        <path d="M24,476 Q46,458 64,476 M24,476 Q42,454 24,436" />
-        <path d="M336,476 Q314,458 296,476 M336,476 Q318,454 336,436" />
-      </g>
-      <g fill="#E8C9C0" fill-opacity="0.45">
-        <circle cx="36" cy="464" r="5" />
-        <circle cx="324" cy="464" r="5" />
-      </g>
-      <g fill="#A8AD91" fill-opacity="0.38">
-        <ellipse cx="48" cy="468" rx="7" ry="3" transform="rotate(-20 48 468)" />
-        <ellipse cx="312" cy="468" rx="7" ry="3" transform="rotate(20 312 468)" />
-      </g>
+            fill="#FAF7F0" fill-opacity="0.92" stroke="#C6A46C" stroke-width="1" stroke-opacity="0.75" vector-effect="non-scaling-stroke" />
+      <path d="M200,14 Q226,40 273,46 Q310,73 350,79 Q381,110 381,155 L381,537 Q381,545 373,545 L27,545 Q19,545 19,537 L19,155 Q19,110 50,79 Q90,73 127,46 Q174,40 200,14 Z"
+            fill="none" stroke="#B49A73" stroke-width="0.75" stroke-opacity="0.45" vector-effect="non-scaling-stroke" />
     </svg>
   `;
   cards.forEach((card) => card.insertAdjacentHTML('afterbegin', svgMarkup));
-
-  // Add continuous themed motion particles inside each event card
-  document.querySelectorAll('.event-card').forEach((card) => {
-    const theme = card.dataset.theme || 'wedding';
-    const layer = document.createElement('div');
-    layer.className = 'card-motion-layer';
-    layer.setAttribute('aria-hidden', 'true');
-
-    for (let i = 0; i < 12; i++) {
-      const p = document.createElement('span');
-      p.className = `motion-particle particle-${theme}`;
-      p.style.left = `${8 + Math.random() * 84}%`;
-      p.style.top = `${10 + Math.random() * 80}%`;
-      p.style.animationDuration = `${5 + Math.random() * 6}s`;
-      p.style.animationDelay = `${Math.random() * -6}s`;
-      if (i % 3 === 0) p.classList.add('particle-lg');
-      layer.appendChild(p);
-    }
-    card.insertAdjacentElement('afterbegin', layer);
-  });
 
   document.querySelectorAll('.arch-butterfly').forEach((el) => {
     el.innerHTML = PASTEL_BUTTERFLY_SVG;
@@ -96,15 +74,12 @@ function injectMughalArchFrames() {
   if (blessingIcon) blessingIcon.innerHTML = PASTEL_BUTTERFLY_SVG;
 }
 
-/* --------------------------------------------------------------------------
-   FINE-LINE ANTIQUE GOLD ICONS FOR EVENT METADATA
-   -------------------------------------------------------------------------- */
-function injectMetaIcons() {
+function renderMetaIcons() {
   const icons = {
-    calendar: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-    clock: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-    map: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    map: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
   };
   document.querySelectorAll('.meta-svg').forEach((el) => {
     const key = el.dataset.icon;
@@ -113,31 +88,109 @@ function injectMetaIcons() {
 }
 
 /* --------------------------------------------------------------------------
-   ORNATE ROYAL LOTUS DIVIDERS
+   COMPONENT: CouplePhotoFrame & GalleryPhotoFrame (Consistent Sage & Pearl Frame)
    -------------------------------------------------------------------------- */
-function injectRoyalDividers() {
-  const sectionIds = ['save-the-date', 'celebrations', 'countdown', 'moments', 'rsvp', 'thank-you'];
-  const dividerHtml = `
-    <div class="royal-divider reveal-on-scroll" aria-hidden="true">
-      <svg viewBox="0 0 280 34">
-        <line x1="8" y1="17" x2="108" y2="17" stroke="#C6A46C" stroke-width="1" stroke-opacity="0.65" />
-        <line x1="172" y1="17" x2="272" y2="17" stroke="#C6A46C" stroke-width="1" stroke-opacity="0.65" />
-        <circle cx="114" cy="17" r="2.2" fill="#A88955" />
-        <circle cx="166" cy="17" r="2.2" fill="#A88955" />
-        <path d="M140,4 C146,11 148,17 140,29 C132,17 134,11 140,4 Z" fill="#E8C9C0" stroke="#A88955" stroke-width="1" />
-        <path d="M140,11 C149,12 154,17 156,23 C148,24 143,21 140,17 Z" fill="#A8AD91" opacity="0.85" />
-        <path d="M140,11 C131,12 126,17 124,23 C132,24 137,21 140,17 Z" fill="#A8AD91" opacity="0.85" />
-      </svg>
+function renderGalleryPhotoFrame() {
+  const mount = document.getElementById('galleryMount');
+  if (!mount) return;
+
+  const photos = [
+    { src: 'images/couple-1.jpg', alt: 'Ridhi and Bhavesh — Sacred Steps', caption: 'Golden Hour Promises' },
+    { src: 'images/couple-2.jpg', alt: 'Ridhi and Bhavesh — Palace Colonnade', caption: 'Royal Heritage' },
+    { src: 'images/couple-3.jpg', alt: 'Ridhi and Bhavesh — Courtyard Joy', caption: 'Forever Begins' },
+  ];
+
+  const floralEmbellishment = `
+    <svg viewBox="0 0 90 30" width="72" height="24" aria-hidden="true">
+      <ellipse cx="22" cy="15" rx="10" ry="4" transform="rotate(-15 22 15)" fill="#A4AD8D" />
+      <ellipse cx="68" cy="15" rx="10" ry="4" transform="rotate(15 68 15)" fill="#A4AD8D" />
+      <circle cx="45" cy="15" r="9" fill="#E8C9C0" stroke="#B49A73" stroke-width="0.7" />
+      <circle cx="45" cy="15" r="3.5" fill="#FAF7F0" />
+    </svg>
+  `;
+
+  mount.innerHTML = `
+    <div class="ornate-gallery-wrap">
+      <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Previous photo">‹</button>
+      <div class="ornate-sage-frame">
+        <div class="frame-floral-top">${floralEmbellishment}</div>
+        <div class="frame-pearl-border">
+          <div class="gallery-viewport" id="galleryViewport" title="Tap to view full screen">
+            ${photos
+              .map(
+                (p, i) =>
+                  `<img src="${p.src}" alt="${p.alt}" class="gallery-slide ${i === 0 ? 'active' : ''}" data-caption="${p.caption}" />`
+              )
+              .join('')}
+          </div>
+        </div>
+        <div class="frame-floral-bottom">${floralEmbellishment}</div>
+      </div>
+      <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Next photo">›</button>
+    </div>
+    <div class="gallery-dots" id="galleryDots">
+      ${photos
+        .map((_, i) => `<button class="dot ${i === 0 ? 'active' : ''}" data-index="${i}" aria-label="Photo ${i + 1}"></button>`)
+        .join('')}
     </div>
   `;
-  sectionIds.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.insertAdjacentHTML('beforebegin', dividerHtml);
+
+  const slides = mount.querySelectorAll('.gallery-slide');
+  const dots = mount.querySelectorAll('.dot');
+  const prevBtn = document.getElementById('galleryPrev');
+  const nextBtn = document.getElementById('galleryNext');
+  const viewport = document.getElementById('galleryViewport');
+
+  let current = 0;
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  prevBtn?.addEventListener('click', () => showSlide(current - 1));
+  nextBtn?.addEventListener('click', () => showSlide(current + 1));
+  dots.forEach((dot) => dot.addEventListener('click', () => showSlide(Number(dot.dataset.index))));
+
+  // Full-screen Lightbox
+  const lightbox = document.getElementById('albumLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCaption');
+  const lbCount = document.getElementById('lightboxCounter');
+  const lbClose = document.getElementById('lightboxClose');
+  const lbPrev = document.getElementById('lightboxPrev');
+  const lbNext = document.getElementById('lightboxNext');
+
+  function updateLightbox(idx) {
+    showSlide(idx);
+    lbImg.src = photos[current].src;
+    lbImg.alt = photos[current].alt;
+    lbCap.textContent = photos[current].caption;
+    lbCount.textContent = `${current + 1} / ${photos.length}`;
+  }
+
+  viewport?.addEventListener('click', () => {
+    updateLightbox(current);
+    lightbox?.classList.remove('hidden');
+  });
+
+  lbPrev?.addEventListener('click', () => updateLightbox(current - 1));
+  lbNext?.addEventListener('click', () => updateLightbox(current + 1));
+  lbClose?.addEventListener('click', () => lightbox?.classList.add('hidden'));
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.classList.add('hidden');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox || lightbox.classList.contains('hidden')) return;
+    if (e.key === 'Escape') lightbox.classList.add('hidden');
+    if (e.key === 'ArrowLeft') updateLightbox(current - 1);
+    if (e.key === 'ArrowRight') updateLightbox(current + 1);
   });
 }
 
 /* --------------------------------------------------------------------------
-   2 & 3. HERO LETTER-BY-LETTER REVEAL & GATE / CURTAIN OPENING
+   OPENING GATE, CURTAIN REVEAL & HERO CALLIGRAPHY
    -------------------------------------------------------------------------- */
 function prepareHeroNames() {
   const container = document.getElementById('heroNames');
@@ -159,7 +212,7 @@ function revealHeroNames() {
   if (namesRevealed) return;
   namesRevealed = true;
   document.querySelectorAll('#heroNames .hero-char').forEach((ch, idx) => {
-    setTimeout(() => ch.classList.add('shown'), idx * 170);
+    setTimeout(() => ch.classList.add('shown'), idx * 165);
   });
 }
 
@@ -181,7 +234,7 @@ function initGateAndCurtains() {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     revealHeroNames();
     initScrollReveal();
-    setTimeout(() => curtain.classList.add('hidden'), 1300);
+    setTimeout(() => curtain.classList.add('hidden'), 1200);
   }
 
   function openGate() {
@@ -190,14 +243,13 @@ function initGateAndCurtains() {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     gate.classList.add('opening');
 
-    // Start music only if user had not explicitly muted it in this session
     if (musicController && sessionStorage.getItem('ridhi_bhavesh_music') !== 'off') {
       musicController.start();
     }
 
     setTimeout(() => curtain.classList.add('parted'), 320);
     setTimeout(() => gate.classList.add('hidden'), 1300);
-    curtainTimer = setTimeout(finishIntro, 4700);
+    curtainTimer = setTimeout(finishIntro, 4500);
   }
 
   gate.addEventListener('click', openGate);
@@ -210,14 +262,11 @@ function initGateAndCurtains() {
   skipBtn.addEventListener('click', finishIntro);
 }
 
-/* --------------------------------------------------------------------------
-   HERO FALLING PETALS
-   -------------------------------------------------------------------------- */
 function initFallingPetals() {
   const container = document.getElementById('heroPetals');
   if (!container) return;
 
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 12; i++) {
     const petal = document.createElement('span');
     petal.className = 'petal';
     petal.style.left = `${Math.random() * 100}%`;
@@ -229,9 +278,6 @@ function initFallingPetals() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   SCROLL REVEAL OBSERVER
-   -------------------------------------------------------------------------- */
 let scrollObserverStarted = false;
 function initScrollReveal() {
   if (scrollObserverStarted) return;
@@ -259,7 +305,7 @@ function initScrollReveal() {
 }
 
 /* --------------------------------------------------------------------------
-   5. INTERACTIVE SCRATCH-TO-REVEAL HEART
+   SCRATCH-TO-REVEAL HEART & .ICS DOWNLOAD
    -------------------------------------------------------------------------- */
 function initScratchHeart() {
   const canvas = document.getElementById('scratchCanvas');
@@ -289,16 +335,16 @@ function initScratchHeart() {
   ctx.clip();
 
   const grad = ctx.createLinearGradient(0, 0, w, h);
-  grad.addColorStop(0, '#B5BA9F');
-  grad.addColorStop(0.5, '#A8AD91');
-  grad.addColorStop(1, '#8E9478');
+  grad.addColorStop(0, '#B2BA9E');
+  grad.addColorStop(0.5, '#A4AD8D');
+  grad.addColorStop(1, '#899473');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  for (let i = 0; i < 140; i++) {
-    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.22)' : 'rgba(198,164,108,0.22)';
+  for (let i = 0; i < 130; i++) {
+    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.2)' : 'rgba(198,164,108,0.2)';
     ctx.beginPath();
-    ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 1.8 + 0.5, 0, Math.PI * 2);
+    ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 1.6 + 0.5, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
@@ -323,13 +369,13 @@ function initScratchHeart() {
   function spawnScratchConfetti() {
     const box = document.getElementById('scratchConfetti');
     if (!box) return;
-    const colors = ['#C6A46C', '#A88955', '#244B3B', '#E8C9C0'];
-    for (let i = 0; i < 20; i++) {
+    const colors = ['#C6A46C', '#A4AD8D', '#667B5B', '#E8C9C0'];
+    for (let i = 0; i < 18; i++) {
       const piece = document.createElement('span');
       piece.className = 'confetti-piece';
       piece.style.backgroundColor = colors[i % colors.length];
-      piece.style.setProperty('--tx', `${(Math.random() - 0.5) * 200}px`);
-      piece.style.setProperty('--ty', `${(Math.random() - 0.6) * 180}px`);
+      piece.style.setProperty('--tx', `${(Math.random() - 0.5) * 180}px`);
+      piece.style.setProperty('--ty', `${(Math.random() - 0.6) * 170}px`);
       piece.style.setProperty('--rot', `${Math.random() * 360}deg`);
       box.appendChild(piece);
       setTimeout(() => piece.remove(), 1400);
@@ -368,16 +414,10 @@ function initScratchHeart() {
     checkRevealProgress();
   });
 
-  canvas.addEventListener('pointerup', () => {
-    isDrawing = false;
-    checkRevealProgress();
-  });
+  canvas.addEventListener('pointerup', () => { isDrawing = false; checkRevealProgress(); });
   canvas.addEventListener('pointercancel', () => { isDrawing = false; });
 }
 
-/* --------------------------------------------------------------------------
-   SAVE THE DATE (.ICS DOWNLOAD)
-   -------------------------------------------------------------------------- */
 function initSaveTheDateICS() {
   const btn = document.getElementById('downloadIcsBtn');
   if (!btn) return;
@@ -412,7 +452,7 @@ function initSaveTheDateICS() {
 }
 
 /* --------------------------------------------------------------------------
-   7. COUNTDOWN TIMER — TARGET: 20 FEB 2027, 6:00 PM IST
+   COUNTDOWN TIMER — TARGET: 20 FEB 2027, 6:00 PM IST
    -------------------------------------------------------------------------- */
 function initCountdown() {
   const daysEl = document.getElementById('cdDays');
@@ -425,21 +465,10 @@ function initCountdown() {
 
   function update() {
     const diff = Math.max(0, targetDate - Date.now());
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const mins = Math.floor((diff / (1000 * 60)) % 60);
-    const secs = Math.floor((diff / 1000) % 60);
-
-    daysEl.textContent = String(days).padStart(2, '0');
-    hoursEl.textContent = String(hours).padStart(2, '0');
-    minsEl.textContent = String(mins).padStart(2, '0');
-    const secStr = String(secs).padStart(2, '0');
-    if (secsEl.textContent !== secStr) {
-      secsEl.textContent = secStr;
-      secsEl.classList.remove('tick');
-      void secsEl.offsetWidth;
-      secsEl.classList.add('tick');
-    }
+    daysEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+    hoursEl.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+    minsEl.textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+    secsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
   }
 
   update();
@@ -447,73 +476,7 @@ function initCountdown() {
 }
 
 /* --------------------------------------------------------------------------
-   8. EDITORIAL WEDDING ALBUM LIGHTBOX
-   -------------------------------------------------------------------------- */
-function initEditorialLightbox() {
-  const pieces = document.querySelectorAll('.album-piece');
-  const lightbox = document.getElementById('albumLightbox');
-  const imgEl = document.getElementById('lightboxImg');
-  const capEl = document.getElementById('lightboxCaption');
-  const countEl = document.getElementById('lightboxCounter');
-  const closeBtn = document.getElementById('lightboxClose');
-  const prevBtn = document.getElementById('lightboxPrev');
-  const nextBtn = document.getElementById('lightboxNext');
-  if (!pieces.length || !lightbox) return;
-
-  const items = Array.from(pieces).map((p) => ({
-    src: p.querySelector('img').getAttribute('src'),
-    alt: p.querySelector('img').getAttribute('alt'),
-    caption: p.querySelector('.album-caption')?.textContent || '',
-  }));
-
-  let current = 0;
-
-  function show(index) {
-    current = (index + items.length) % items.length;
-    imgEl.src = items[current].src;
-    imgEl.alt = items[current].alt;
-    capEl.textContent = items[current].caption;
-    countEl.textContent = `${current + 1} / ${items.length}`;
-  }
-
-  function open(index) {
-    show(index);
-    lightbox.classList.remove('hidden');
-  }
-
-  function close() {
-    lightbox.classList.add('hidden');
-  }
-
-  pieces.forEach((p) => {
-    const idx = Number(p.dataset.index || 0);
-    p.addEventListener('click', () => open(idx));
-    p.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        open(idx);
-      }
-    });
-  });
-
-  closeBtn?.addEventListener('click', close);
-  prevBtn?.addEventListener('click', () => show(current - 1));
-  nextBtn?.addEventListener('click', () => show(current + 1));
-
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) close();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (lightbox.classList.contains('hidden')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') show(current - 1);
-    if (e.key === 'ArrowRight') show(current + 1);
-  });
-}
-
-/* --------------------------------------------------------------------------
-   9. RSVP FORM
+   RSVP FORM (RSVPLayout)
    -------------------------------------------------------------------------- */
 function initRSVP() {
   const form = document.getElementById('rsvpForm');
@@ -617,7 +580,7 @@ function initMapModal() {
 }
 
 /* --------------------------------------------------------------------------
-   10. SEND A BLESSING — ANIMATED BUTTERFLY & BLESSING QUOTE
+   SEND A BLESSING — BUTTERFLY & QUOTE
    -------------------------------------------------------------------------- */
 function initBlessings() {
   const btn = document.getElementById('sendBlessingBtn');
@@ -667,7 +630,7 @@ function initBlessings() {
 }
 
 /* --------------------------------------------------------------------------
-   AUTO-SCROLL CONTROL
+   AUTO-SCROLL & INSTRUMENTAL MUSIC (REMEMBERS SESSION)
    -------------------------------------------------------------------------- */
 function initAutoScroll() {
   const btn = document.getElementById('autoScrollBtn');
@@ -707,9 +670,6 @@ function initAutoScroll() {
   window.addEventListener('touchstart', () => { if (isScrolling) stopAutoScroll(); }, { passive: true });
 }
 
-/* --------------------------------------------------------------------------
-   SOFT INSTRUMENTAL MUSIC SYNTHESIZER (NEVER AUTOPLAYS; REMEMBERS SESSION)
-   -------------------------------------------------------------------------- */
 function initMusicPlayer() {
   const btn = document.getElementById('musicToggleBtn');
   if (!btn) return;
@@ -718,7 +678,6 @@ function initMusicPlayer() {
   let playing = false;
   let loopTimer = null;
 
-  // Gentle Raag Bhopali-inspired soft flute/sitar-like sine melody
   const melody = [261.63, 293.66, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66];
   let stepIdx = 0;
 
@@ -771,100 +730,4 @@ function initMusicPlayer() {
 
   btn.addEventListener('click', () => (playing ? stop() : start()));
   musicController = { start, stop, isPlaying: () => playing };
-}
-
-/* --------------------------------------------------------------------------
-   RESTRAINED AMBIENT ATMOSPHERE & PROGRESS RIBBON
-   -------------------------------------------------------------------------- */
-function initPremiumAtmosphere() {
-  const bar = document.getElementById('scrollProgressBar');
-  if (bar) {
-    window.addEventListener(
-      'scroll',
-      () => {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-        bar.style.width = `${pct}%`;
-      },
-      { passive: true }
-    );
-  }
-
-  const shimmerLayer = document.getElementById('globalShimmer');
-  if (!shimmerLayer) return;
-
-  const auroras = [
-    { top: '18%', left: '-12%', color: 'rgba(232, 201, 192, 0.34)', size: '340px', dur: '18s' },
-    { top: '38%', left: '54%', color: 'rgba(198, 164, 108, 0.22)', size: '350px', dur: '22s' },
-    { top: '58%', left: '-10%', color: 'rgba(168, 173, 145, 0.26)', size: '340px', dur: '20s' },
-    { top: '78%', left: '50%', color: 'rgba(232, 201, 192, 0.3)', size: '330px', dur: '24s' },
-  ];
-  auroras.forEach((cfg, idx) => {
-    const orb = document.createElement('div');
-    orb.className = 'aurora-blob';
-    orb.style.top = cfg.top;
-    orb.style.left = cfg.left;
-    orb.style.width = cfg.size;
-    orb.style.height = cfg.size;
-    orb.style.background = `radial-gradient(circle, ${cfg.color} 0%, transparent 70%)`;
-    orb.style.animationDuration = cfg.dur;
-    orb.style.animationDelay = `${idx * -3}s`;
-    shimmerLayer.appendChild(orb);
-  });
-
-  const florals = [
-    { top: '22%', right: '-40px', size: '170px' },
-    { top: '42%', left: '-40px', size: '180px' },
-    { top: '64%', right: '-40px', size: '170px' },
-    { top: '84%', left: '-35px', size: '165px' },
-  ];
-  florals.forEach((pos, idx) => {
-    const f = document.createElement('div');
-    f.className = 'bg-floral-orb';
-    f.style.top = pos.top;
-    if (pos.left) f.style.left = pos.left;
-    if (pos.right) f.style.right = pos.right;
-    f.style.width = pos.size;
-    f.style.height = pos.size;
-    f.style.animationDelay = `${idx * -2.5}s`;
-    f.innerHTML = `
-      <svg viewBox="0 0 160 160" width="100%" height="100%">
-        <g fill="none" stroke="#C6A46C" stroke-opacity="0.35" stroke-width="1.2">
-          <path d="M20,130 Q65,95 95,45" />
-          <path d="M55,105 Q95,108 125,85" />
-        </g>
-        <g fill="#E8C9C0" fill-opacity="0.5">
-          <circle cx="95" cy="45" r="14" />
-          <circle cx="85" cy="42" r="8" fill="#FAF7F0" fill-opacity="0.6" />
-          <circle cx="125" cy="85" r="11" />
-        </g>
-        <g fill="#A8AD91" fill-opacity="0.45">
-          <ellipse cx="62" cy="85" rx="14" ry="6" transform="rotate(-35 62 85)" />
-          <ellipse cx="105" cy="64" rx="13" ry="5.5" transform="rotate(20 105 64)" />
-          <ellipse cx="82" cy="112" rx="13" ry="5.5" transform="rotate(15 82 112)" />
-        </g>
-      </svg>
-    `;
-    shimmerLayer.appendChild(f);
-  });
-
-  for (let i = 0; i < 16; i++) {
-    const mote = document.createElement('span');
-    mote.className = 'shimmer-mote';
-    mote.style.left = `${6 + Math.random() * 88}%`;
-    mote.style.top = `${16 + Math.random() * 80}%`;
-    mote.style.animationDuration = `${5 + Math.random() * 5}s`;
-    mote.style.animationDelay = `${Math.random() * 4}s`;
-    shimmerLayer.appendChild(mote);
-  }
-
-  for (let i = 0; i < 16; i++) {
-    const p = document.createElement('span');
-    p.className = 'ambient-petal';
-    p.style.left = `${6 + Math.random() * 88}%`;
-    p.style.top = `${16 + Math.random() * 76}%`;
-    p.style.animationDuration = `${9 + Math.random() * 7}s`;
-    p.style.animationDelay = `${Math.random() * 5}s`;
-    shimmerLayer.appendChild(p);
-  }
 }
