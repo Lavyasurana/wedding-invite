@@ -44,14 +44,14 @@ function injectMughalArchFrames() {
   const svgMarkup = `
     <svg class="arch-svg-frame" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true">
       <path d="M200,8 Q228,36 276,42 Q314,70 356,76 Q388,108 388,154 L388,542 Q388,552 378,552 L22,552 Q12,552 12,542 L12,154 Q12,108 44,76 Q86,70 124,42 Q172,36 200,8 Z"
-            fill="rgba(250, 247, 240, 0.78)" stroke="#C6A46C" stroke-width="1.8" vector-effect="non-scaling-stroke" />
+            fill="rgba(250, 247, 240, 0.54)" stroke="#C6A46C" stroke-width="1.8" vector-effect="non-scaling-stroke" />
       <path d="M200,15 Q226,41 273,47 Q310,74 350,80 Q381,111 381,156 L381,537 Q381,545 373,545 L27,545 Q19,545 19,537 L19,156 Q19,111 50,80 Q90,74 127,47 Q174,41 200,15 Z"
             fill="none" stroke="#E5D7BE" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke" />
       <path d="M200,22 Q224,46 270,52 Q306,78 345,84 Q374,114 374,158 L374,532 Q374,538 368,538 L32,538 Q26,538 26,532 L26,158 Q26,114 55,84 Q94,78 130,52 Q176,46 200,22 Z"
-            fill="none" stroke="#C6A46C" stroke-width="0.9" stroke-opacity="0.65" vector-effect="non-scaling-stroke" />
+            fill="none" stroke="#C6A46C" stroke-width="0.9" stroke-opacity="0.7" vector-effect="non-scaling-stroke" />
     </svg>
     <svg class="card-mandala-watermark" viewBox="0 0 200 200" aria-hidden="true">
-      <g fill="none" stroke="#C6A46C" stroke-opacity="0.14" stroke-width="1">
+      <g fill="none" stroke="#C6A46C" stroke-opacity="0.24" stroke-width="1.1">
         <circle cx="100" cy="100" r="82" stroke-dasharray="3 5" />
         <circle cx="100" cy="100" r="64" />
         <circle cx="100" cy="100" r="42" stroke-dasharray="2 4" />
@@ -67,6 +67,26 @@ function injectMughalArchFrames() {
     </svg>
   `;
   cards.forEach((card) => card.insertAdjacentHTML('afterbegin', svgMarkup));
+
+  // Add continuous themed motion particles inside each event card
+  document.querySelectorAll('.event-card').forEach((card) => {
+    const theme = card.dataset.theme || 'wedding';
+    const layer = document.createElement('div');
+    layer.className = 'card-motion-layer';
+    layer.setAttribute('aria-hidden', 'true');
+
+    for (let i = 0; i < 12; i++) {
+      const p = document.createElement('span');
+      p.className = `motion-particle particle-${theme}`;
+      p.style.left = `${8 + Math.random() * 84}%`;
+      p.style.top = `${10 + Math.random() * 80}%`;
+      p.style.animationDuration = `${5 + Math.random() * 6}s`;
+      p.style.animationDelay = `${Math.random() * -6}s`;
+      if (i % 3 === 0) p.classList.add('particle-lg');
+      layer.appendChild(p);
+    }
+    card.insertAdjacentElement('afterbegin', layer);
+  });
 
   document.querySelectorAll('.arch-butterfly').forEach((el) => {
     el.innerHTML = PASTEL_BUTTERFLY_SVG;

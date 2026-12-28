@@ -1057,6 +1057,120 @@ body.locked {
   50% { transform: translateY(-5px); }
 }
 
+.event-card {
+  position: relative;
+}
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  inset: -16px -14px;
+  z-index: -1;
+  border-radius: 180px 180px 28px 28px;
+  pointer-events: none;
+  animation: chapterGlowPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes chapterGlowPulse {
+  0% { opacity: 0.72; transform: scale(0.98); }
+  100% { opacity: 1; transform: scale(1.02); }
+}
+
+.event-card[data-theme="haldi"]::before {
+  background:
+    radial-gradient(circle at 25% 25%, rgba(243, 201, 105, 0.36), transparent 58%),
+    radial-gradient(circle at 80% 75%, rgba(217, 155, 38, 0.24), transparent 55%);
+}
+
+.event-card[data-theme="sangeet"]::before {
+  background:
+    radial-gradient(circle at 75% 22%, rgba(232, 201, 192, 0.45), transparent 55%),
+    radial-gradient(circle at 22% 78%, rgba(198, 164, 108, 0.3), transparent 58%);
+}
+
+.event-card[data-theme="mehendi"]::before {
+  background:
+    radial-gradient(circle at 22% 28%, rgba(168, 173, 145, 0.42), transparent 58%),
+    radial-gradient(circle at 78% 76%, rgba(36, 75, 59, 0.16), transparent 55%);
+}
+
+.event-card[data-theme="wedding"]::before {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(198, 164, 108, 0.34), transparent 58%),
+    radial-gradient(circle at 50% 80%, rgba(36, 75, 59, 0.16), transparent 58%);
+}
+
+.card-motion-layer {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: 160px 160px 16px 16px;
+}
+
+.motion-particle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.particle-haldi {
+  width: 9px;
+  height: 11px;
+  background: radial-gradient(circle at 35% 35%, #FFE484, #E0A422);
+  border-radius: 60% 40% 70% 30%;
+  animation: particleFloatDown linear infinite;
+}
+
+.particle-sangeet {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 245, 215, 0.95) 0%, rgba(198, 164, 108, 0.5) 55%, transparent 80%);
+  box-shadow: 0 0 10px rgba(232, 201, 192, 0.7);
+  animation: bokehTwinkle ease-in-out infinite;
+}
+
+.particle-mehendi {
+  width: 11px;
+  height: 6px;
+  background: radial-gradient(circle at 30% 40%, #C2C8AC, #7E8E68);
+  border-radius: 80% 10% 80% 10%;
+  animation: particleFloatDown linear infinite;
+}
+
+.particle-wedding {
+  width: 7px;
+  height: 7px;
+  background: radial-gradient(circle, #FFF6D6 0%, #C6A46C 60%, transparent 85%);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  animation: particleRiseUp linear infinite;
+}
+
+.particle-lg {
+  transform: scale(1.35);
+}
+
+@keyframes particleFloatDown {
+  0% { transform: translate(0, -24px) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.7; }
+  80% { opacity: 0.6; }
+  100% { transform: translate(24px, 150px) rotate(220deg); opacity: 0; }
+}
+
+@keyframes particleRiseUp {
+  0% { transform: translate(0, 30px) scale(0.7); opacity: 0; }
+  25% { opacity: 0.85; }
+  80% { opacity: 0.6; }
+  100% { transform: translate(-16px, -130px) scale(1.2); opacity: 0; }
+}
+
+@keyframes bokehTwinkle {
+  0%, 100% { transform: scale(0.6); opacity: 0.15; }
+  50% { transform: scale(1.35); opacity: 0.85; }
+}
+
 .event-card[data-theme="haldi"] { filter: drop-shadow(0 14px 30px rgba(217, 155, 38, 0.14)); }
 .event-card[data-theme="sangeet"] { filter: drop-shadow(0 14px 30px rgba(232, 201, 192, 0.28)); }
 .event-card[data-theme="mehendi"] { filter: drop-shadow(0 14px 30px rgba(36, 75, 59, 0.14)); }
