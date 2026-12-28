@@ -50,19 +50,19 @@ function injectMughalArchFrames() {
       <path d="M200,22 Q224,46 270,52 Q306,78 345,84 Q374,114 374,158 L374,532 Q374,538 368,538 L32,538 Q26,538 26,532 L26,158 Q26,114 55,84 Q94,78 130,52 Q176,46 200,22 Z"
             fill="none" stroke="#C6A46C" stroke-width="0.9" stroke-opacity="0.7" vector-effect="non-scaling-stroke" />
     </svg>
-    <svg class="card-mandala-watermark" viewBox="0 0 200 200" aria-hidden="true">
-      <g fill="none" stroke="#C6A46C" stroke-opacity="0.24" stroke-width="1.1">
-        <circle cx="100" cy="100" r="82" stroke-dasharray="3 5" />
-        <circle cx="100" cy="100" r="64" />
-        <circle cx="100" cy="100" r="42" stroke-dasharray="2 4" />
-        <path d="M100,18 Q115,58 100,100 Q85,58 100,18 Z" />
-        <path d="M100,182 Q115,142 100,100 Q85,142 100,182 Z" />
-        <path d="M18,100 Q58,115 100,100 Q58,85 18,100 Z" />
-        <path d="M182,100 Q142,115 100,100 Q142,85 182,100 Z" />
-        <path d="M42,42 Q78,64 100,100 Q64,78 42,42 Z" />
-        <path d="M158,158 Q122,136 100,100 Q136,122 158,158 Z" />
-        <path d="M158,42 Q122,64 100,100 Q136,78 158,42 Z" />
-        <path d="M42,158 Q78,136 100,100 Q64,122 42,158 Z" />
+    <svg class="card-floral-corners" viewBox="0 0 360 500" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Delicate romantic rosebud & leaf corner flourishes -->
+      <g fill="none" stroke="#C6A46C" stroke-opacity="0.35" stroke-width="1.1">
+        <path d="M24,476 Q46,458 64,476 M24,476 Q42,454 24,436" />
+        <path d="M336,476 Q314,458 296,476 M336,476 Q318,454 336,436" />
+      </g>
+      <g fill="#E8C9C0" fill-opacity="0.45">
+        <circle cx="36" cy="464" r="5" />
+        <circle cx="324" cy="464" r="5" />
+      </g>
+      <g fill="#A8AD91" fill-opacity="0.38">
+        <ellipse cx="48" cy="468" rx="7" ry="3" transform="rotate(-20 48 468)" />
+        <ellipse cx="312" cy="468" rx="7" ry="3" transform="rotate(20 312 468)" />
       </g>
     </svg>
   `;
@@ -812,53 +812,58 @@ function initPremiumAtmosphere() {
     shimmerLayer.appendChild(orb);
   });
 
-  const mandalas = [
-    { top: '22%', right: '-90px', size: '240px' },
-    { top: '42%', left: '-90px', size: '250px' },
-    { top: '64%', right: '-90px', size: '240px' },
-    { top: '84%', left: '-85px', size: '230px' },
+  const florals = [
+    { top: '22%', right: '-40px', size: '170px' },
+    { top: '42%', left: '-40px', size: '180px' },
+    { top: '64%', right: '-40px', size: '170px' },
+    { top: '84%', left: '-35px', size: '165px' },
   ];
-  mandalas.forEach((pos, idx) => {
-    const m = document.createElement('div');
-    m.className = 'bg-mandala-orb';
-    m.style.top = pos.top;
-    if (pos.left) m.style.left = pos.left;
-    if (pos.right) m.style.right = pos.right;
-    m.style.width = pos.size;
-    m.style.height = pos.size;
-    m.style.animationDirection = idx % 2 === 0 ? 'normal' : 'reverse';
-    m.innerHTML = `
-      <svg viewBox="0 0 200 200" width="100%" height="100%">
-        <g fill="none" stroke="#C6A46C" stroke-opacity="0.22" stroke-width="1.1">
-          <circle cx="100" cy="100" r="90" stroke-dasharray="4 6" />
-          <circle cx="100" cy="100" r="70" />
-          <circle cx="100" cy="100" r="46" stroke-dasharray="2 5" />
-          <path d="M100,10 Q118,55 100,100 Q82,55 100,10 Z" />
-          <path d="M100,190 Q118,145 100,100 Q82,145 100,190 Z" />
-          <path d="M10,100 Q55,118 100,100 Q55,82 10,100 Z" />
-          <path d="M190,100 Q145,118 100,100 Q145,82 190,100 Z" />
+  florals.forEach((pos, idx) => {
+    const f = document.createElement('div');
+    f.className = 'bg-floral-orb';
+    f.style.top = pos.top;
+    if (pos.left) f.style.left = pos.left;
+    if (pos.right) f.style.right = pos.right;
+    f.style.width = pos.size;
+    f.style.height = pos.size;
+    f.style.animationDelay = `${idx * -2.5}s`;
+    f.innerHTML = `
+      <svg viewBox="0 0 160 160" width="100%" height="100%">
+        <g fill="none" stroke="#C6A46C" stroke-opacity="0.35" stroke-width="1.2">
+          <path d="M20,130 Q65,95 95,45" />
+          <path d="M55,105 Q95,108 125,85" />
+        </g>
+        <g fill="#E8C9C0" fill-opacity="0.5">
+          <circle cx="95" cy="45" r="14" />
+          <circle cx="85" cy="42" r="8" fill="#FAF7F0" fill-opacity="0.6" />
+          <circle cx="125" cy="85" r="11" />
+        </g>
+        <g fill="#A8AD91" fill-opacity="0.45">
+          <ellipse cx="62" cy="85" rx="14" ry="6" transform="rotate(-35 62 85)" />
+          <ellipse cx="105" cy="64" rx="13" ry="5.5" transform="rotate(20 105 64)" />
+          <ellipse cx="82" cy="112" rx="13" ry="5.5" transform="rotate(15 82 112)" />
         </g>
       </svg>
     `;
-    shimmerLayer.appendChild(m);
+    shimmerLayer.appendChild(f);
   });
 
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 16; i++) {
     const mote = document.createElement('span');
     mote.className = 'shimmer-mote';
     mote.style.left = `${6 + Math.random() * 88}%`;
     mote.style.top = `${16 + Math.random() * 80}%`;
-    mote.style.animationDuration = `${4 + Math.random() * 4}s`;
+    mote.style.animationDuration = `${5 + Math.random() * 5}s`;
     mote.style.animationDelay = `${Math.random() * 4}s`;
     shimmerLayer.appendChild(mote);
   }
 
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 16; i++) {
     const p = document.createElement('span');
     p.className = 'ambient-petal';
     p.style.left = `${6 + Math.random() * 88}%`;
     p.style.top = `${16 + Math.random() * 76}%`;
-    p.style.animationDuration = `${10 + Math.random() * 7}s`;
+    p.style.animationDuration = `${9 + Math.random() * 7}s`;
     p.style.animationDelay = `${Math.random() * 5}s`;
     shimmerLayer.appendChild(p);
   }

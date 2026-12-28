@@ -358,9 +358,9 @@ body.locked {
   margin: 0 auto;
   background-color: var(--ivory);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23C6A46C' fill-opacity='0.04' stroke='%23A88955' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M70 12 C88 34 106 52 128 70 C106 88 88 106 70 128 C52 106 34 88 12 70 C34 52 52 34 70 12 Z'/%3E%3Ccircle cx='70' cy='70' r='16' fill='none'/%3E%3Ccircle cx='70' cy='70' r='5'/%3E%3Cpath d='M0 0 Q18 18 28 28 M140 0 Q122 18 112 28 M0 140 Q18 122 28 112 M140 140 Q122 122 112 112' fill='none'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(180deg, #FAF7F0 0%, #F5EFE2 35%, #FAF7F0 65%, #F4EDE0 100%);
-  background-size: 140px 140px, 100% 100%;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23C6A46C' stroke-opacity='0.13' stroke-width='1'%3E%3Cpath d='M80 42 C72 30 56 32 56 46 C56 60 80 74 80 74 C80 74 104 60 104 46 C104 32 88 30 80 42 Z' fill='%23E8C9C0' fill-opacity='0.12'/%3E%3Cpath d='M24 120 Q50 100 80 120 Q110 140 136 120'/%3E%3Cellipse cx='48' cy='108' rx='9' ry='4' transform='rotate(-25 48 108)' fill='%23A8AD91' fill-opacity='0.12'/%3E%3Cellipse cx='112' cy='132' rx='9' ry='4' transform='rotate(25 112 132)' fill='%23A8AD91' fill-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #FAF7F0 0%, #F7EFE6 35%, #FAF7F0 65%, #F6EDE4 100%);
+  background-size: 160px 160px, 100% 100%;
   box-shadow:
     inset 10px 0 0 rgba(250, 247, 240, 0.92),
     inset 11px 0 0 rgba(198, 164, 108, 0.36),
@@ -392,23 +392,24 @@ body.locked {
   100% { transform: translate(22px, -18px) scale(1.08); }
 }
 
-.bg-mandala-orb {
+.bg-floral-orb {
   position: absolute;
   pointer-events: none;
-  animation: slowSpin 56s linear infinite;
+  opacity: 0.42;
+  animation: floralSway 10s ease-in-out infinite alternate;
 }
 
-@keyframes slowSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes floralSway {
+  0% { transform: translateY(0) rotate(-3deg); }
+  100% { transform: translateY(-10px) rotate(3deg); }
 }
 
 .shimmer-mote {
   position: absolute;
-  width: 6px;
-  height: 6px;
-  background: radial-gradient(circle, #FFF8DE 0%, #C6A46C 55%, transparent 80%);
-  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  width: 11px;
+  height: 10px;
+  background: radial-gradient(circle at 35% 35%, #F5D8D0, #E8C9C0);
+  clip-path: path('M5.5 9.5 C5.5 9.5 0.5 6.2 0.5 3.1 C0.5 1.4 1.8 0.3 3.2 0.3 C4.2 0.3 5 0.9 5.5 1.7 C6 0.9 6.8 0.3 7.8 0.3 C9.2 0.3 10.5 1.4 10.5 3.1 C10.5 6.2 5.5 9.5 5.5 9.5 Z');
   opacity: 0;
   animation: moteFloat linear infinite;
 }
@@ -743,21 +744,14 @@ body.locked {
   pointer-events: none;
 }
 
-.card-mandala-watermark {
+.card-floral-corners {
   position: absolute;
-  top: 52%;
-  left: 50%;
-  width: 230px;
-  height: 230px;
-  transform: translate(-50%, -50%);
+  inset: 18px;
+  width: calc(100% - 36px);
+  height: calc(100% - 36px);
   pointer-events: none;
   z-index: 0;
-  animation: slowSpinCenter 60s linear infinite;
-}
-
-@keyframes slowSpinCenter {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+  opacity: 0.72;
 }
 
 .arch-inner {
@@ -1141,10 +1135,10 @@ body.locked {
 }
 
 .particle-wedding {
-  width: 7px;
-  height: 7px;
-  background: radial-gradient(circle, #FFF6D6 0%, #C6A46C 60%, transparent 85%);
-  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  width: 11px;
+  height: 10px;
+  background: radial-gradient(circle at 35% 35%, #F8DFD8, #E8C9C0);
+  clip-path: path('M5.5 9.5 C5.5 9.5 0.5 6.2 0.5 3.1 C0.5 1.4 1.8 0.3 3.2 0.3 C4.2 0.3 5 0.9 5.5 1.7 C6 0.9 6.8 0.3 7.8 0.3 C9.2 0.3 10.5 1.4 10.5 3.1 C10.5 6.2 5.5 9.5 5.5 9.5 Z');
   animation: particleRiseUp linear infinite;
 }
 
