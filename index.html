@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ridhi &amp; Bhavesh — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+
+  <!-- =========================================================
+       1. EMBOSSED BOTANICAL GATE ("TAP TO OPEN")
+       ========================================================= -->
+  <div id="gateOverlay" class="gate-overlay" role="button" tabindex="0" aria-label="Tap to open wedding invitation">
+    <div class="gate-stage">
+      <div class="gate-door gate-door-left"></div>
+      <div class="gate-door gate-door-right"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. SILK CURTAIN REVEAL OVERLAY (Sits behind gate, parts once)
+       ========================================================= -->
+  <div id="curtainOverlay" class="curtain-overlay" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <button id="skipIntroBtn" class="skip-intro-btn" type="button">SKIP INTRO</button>
+  </div>
+
+  <!-- =========================================================
+       PERSISTENT FLOATING CONTROLS (AUTO-SCROLL & MUSIC)
+       ========================================================= -->
+  <div class="floating-controls" id="floatingControls">
+    <button id="autoScrollBtn" class="floating-pill" type="button" aria-label="Toggle auto scroll">
+      <span class="pill-icon" id="autoScrollIcon">▶</span>
+      <span class="pill-label">AUTO-SCROLL</span>
+    </button>
+    <button id="musicToggleBtn" class="floating-circle" type="button" aria-label="Toggle background music" title="Toggle Music">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+      <span class="music-slash" id="musicSlash"></span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MAIN INVITATION PAGE
+       ========================================================= -->
+  <main class="invite-wrapper">
+
+    <!-- 3. HERO PALACE COURTYARD SECTION -->
+    <section class="hero-section" id="hero">
+      <!-- Falling Petals & Golden Fireflies Container -->
+      <div class="petals-layer" id="heroPetals" aria-hidden="true"></div>
+      <div class="fireflies-layer" id="heroFireflies" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <!-- Ganesha Emblem -->
+        <div class="ganesha-emblem reveal-item" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="54" height="54">
+            <g fill="none" stroke="#B6836B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M40 12 C34 12, 30 16, 32 22 C35 20, 45 20, 48 22 C50 16, 46 12, 40 12 Z" />
+              <path d="M26 28 C18 28, 16 40, 24 44 C26 45, 29 43, 30 39" />
+              <path d="M54 28 C62 28, 64 40, 56 44 C54 45, 51 43, 50 39" />
+              <path d="M30 27 C30 22, 50 22, 50 27 C52 35, 48 44, 42 46 C40 47, 39 54, 44 58 C48 61, 44 66, 38 64" />
+              <path d="M35 33 Q37 31 39 33" />
+              <path d="M41 33 Q43 31 45 33" />
+              <circle cx="40" cy="27" r="1.5" fill="#B6836B" />
+              <path d="M28 52 C24 58, 28 66, 40 66 C52 66, 56 58, 52 52" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="hero-subtitle reveal-item">Together with their families</p>
+
+        <h1 class="hero-names reveal-item" id="heroNames">
+          <span class="name-line">Ridhi</span>
+          <span class="amp-line">&amp;</span>
+          <span class="name-line">Bhavesh</span>
+        </h1>
+
+        <p class="hero-tagline reveal-item">ARE GETTING MARRIED</p>
+
+        <a href="#formal-invite" class="scroll-indicator reveal-item" aria-label="Scroll to invitation">
+          <span>SCROLL</span>
+          <span class="scroll-arrow">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. HANGING TORAN CHANDELIERS & FORMAL INVITATION CARD -->
+    <section class="formal-section" id="formal-invite">
+      <div class="toran-wrap reveal-on-scroll" aria-hidden="true">
+        <img src="images/toran.png" alt="" class="toran-img" />
+      </div>
+
+      <!-- Mughal Arch Formal Card -->
+      <div class="mughal-arch-card reveal-on-scroll">
+        <div class="arch-inner">
+          <p class="shloka-title reveal-on-scroll">॥ श्री गणेशाय नमः ॥</p>
+          <p class="shloka-verse reveal-on-scroll">
+            वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br />
+            निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+          </p>
+
+          <p class="formal-lead reveal-on-scroll">
+            With the blessings of Lord Ganesha<br />
+            we request the honour of your presence<br />
+            at the wedding celebration of
+          </p>
+
+          <div class="formal-couple reveal-on-scroll">
+            <h2 class="script-name">Ridhi</h2>
+            <p class="parent-line">Beloved Daughter of the Bride's Family</p>
+            <span class="formal-amp">&amp;</span>
+            <h2 class="script-name">Bhavesh</h2>
+            <p class="parent-line">Beloved Son of the Groom's Family</p>
+          </div>
+
+          <div class="floral-divider reveal-on-scroll" aria-hidden="true">
+            <span class="div-line"></span>
+            <span class="div-flower">❀</span>
+            <span class="div-line"></span>
+          </div>
+
+          <p class="formal-date reveal-on-scroll">Saturday, 20th February 2027</p>
+          <p class="formal-sub reveal-on-scroll">SHUBH VIVAH</p>
+          <p class="formal-venue reveal-on-scroll">Festivities begin Friday, 19th February 2027</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SAVE THE DATE — SCRATCH TO REVEAL -->
+    <section class="scratch-section reveal-on-scroll" id="save-the-date">
+      <p class="section-eyebrow">SAVE THE DATE</p>
+      <h2 class="section-script-title">Scratch to Reveal</h2>
+
+      <div class="scratch-heart-wrapper">
+        <!-- Scalloped Gold Heart Frame -->
+        <svg class="heart-frame-svg" viewBox="0 0 320 300" aria-hidden="true">
+          <path d="M160,275 C160,275 30,195 30,102 C30,52 70,22 112,22 C136,22 152,36 160,48 C168,36 184,22 208,22 C250,22 290,52 290,102 C290,195 160,275 160,275 Z"
+                fill="#FAF6F0" stroke="#C59884" stroke-width="3" />
+          <path d="M160,264 C160,264 40,188 40,104 C40,60 75,32 113,32 C135,32 151,46 160,58 C169,46 185,32 207,32 C245,32 280,60 280,104 C280,188 160,264 160,264 Z"
+                fill="none" stroke="#DFC3B5" stroke-width="1.2" />
+        </svg>
+
+        <!-- Revealed Date Underneath -->
+        <div class="heart-revealed-content">
+          <span class="heart-day">SATURDAY</span>
+          <span class="heart-num">20</span>
+          <span class="heart-month">February</span>
+          <span class="heart-year">2027</span>
+        </div>
+
+        <!-- Interactive Scratch Canvas -->
+        <canvas id="scratchCanvas" width="320" height="300" aria-label="Scratch off to reveal wedding date"></canvas>
+        <div class="scratch-confetti" id="scratchConfetti" aria-hidden="true"></div>
+
+        <div class="scratch-hint" id="scratchHint">
+          <span class="hand-icon">👆</span>
+          <span>Scratch here</span>
+        </div>
+      </div>
+
+      <p class="scratch-caption">We can't wait to celebrate with you.</p>
+      <button id="downloadIcsBtn" class="sage-pill-btn" type="button">SAVE THE DATE</button>
+    </section>
+
+    <!-- 6. THE CELEBRATIONS (5 EVENTS) -->
+    <section class="celebrations-section" id="celebrations">
+      <div class="celebrations-header reveal-on-scroll">
+        <p class="section-eyebrow">JOIN US FOR</p>
+        <h2 class="section-script-title">The Celebrations</h2>
+      </div>
+
+      <div class="events-stack">
+
+        <!-- EVENT 1: HALDI HUES -->
+        <article class="event-card mughal-arch-card reveal-on-scroll">
+          <span class="arch-butterfly" aria-hidden="true">🦋</span>
+          <div class="arch-inner">
+            <div class="event-illustration">
+              <img src="images/fn-haldi.png" alt="Haldi Hues" class="event-program-img" />
+            </div>
+
+            <h3 class="event-title">Haldi Hues</h3>
+            <p class="event-day"><span class="day-badge">DAY 01 • FRIDAY</span></p>
+            <div class="event-meta">
+              <p><span class="meta-icon">📅</span> 19 FEBRUARY 2027</p>
+              <p><span class="meta-icon">🕒</span> 11:00 am onwards</p>
+              <p><span class="meta-icon">📍</span> The Courtyard Lawns</p>
+            </div>
+            <p class="dress-code-label">DRESS CODE</p>
+            <p class="dress-code-value">Shades of yellow &amp; marigold</p>
+            <button class="map-btn" type="button" data-event="Haldi Hues" data-venue="The Courtyard Lawns">
+              <span>🗺️</span> VIEW ON MAP
+            </button>
+          </div>
+        </article>
+
+        <!-- EVENT 2: THE SANGEET FILMFARE -->
+        <article class="event-card mughal-arch-card reveal-on-scroll">
+          <span class="arch-butterfly" aria-hidden="true">🦋</span>
+          <div class="arch-inner">
+            <div class="event-illustration">
+              <img src="images/fn-sangeet.png" alt="The Sangeet Filmfare" class="event-program-img" />
+            </div>
+
+            <h3 class="event-title">The Sangeet Filmfare</h3>
+            <p class="event-day"><span class="day-badge">DAY 01 • FRIDAY</span></p>
+            <div class="event-meta">
+              <p><span class="meta-icon">📅</span> 19 FEBRUARY 2027</p>
+              <p><span class="meta-icon">🕒</span> 7:00 pm onwards</p>
+              <p><span class="meta-icon">📍</span> The Grand Ballroom</p>
+            </div>
+            <p class="dress-code-label">DRESS CODE</p>
+            <p class="dress-code-value">Bollywood glam &amp; shimmer</p>
+            <button class="map-btn" type="button" data-event="The Sangeet Filmfare" data-venue="The Grand Ballroom">
+              <span>🗺️</span> VIEW ON MAP
+            </button>
+          </div>
+        </article>
+
+        <!-- EVENT 3: MEHENDI -->
+        <article class="event-card mughal-arch-card reveal-on-scroll">
+          <span class="arch-butterfly" aria-hidden="true">🦋</span>
+          <div class="arch-inner">
+            <div class="event-illustration">
+              <img src="images/fn-mehendi.png" alt="Mehendi" class="event-program-img" />
+            </div>
+
+            <h3 class="event-title">Mehendi</h3>
+            <p class="event-day"><span class="day-badge">DAY 02 • SATURDAY</span></p>
+            <div class="event-meta">
+              <p><span class="meta-icon">📅</span> 20 FEBRUARY 2027</p>
+              <p><span class="meta-icon">🕒</span> 10:00 am onwards</p>
+              <p><span class="meta-icon">📍</span> The Palace Gardens</p>
+            </div>
+            <p class="dress-code-label">DRESS CODE</p>
+            <p class="dress-code-value">Greens &amp; pastels</p>
+            <button class="map-btn" type="button" data-event="Mehendi" data-venue="The Palace Gardens">
+              <span>🗺️</span> VIEW ON MAP
+            </button>
+          </div>
+        </article>
+
+        <!-- EVENT 4: A ROYAL EVER AFTER (VARMALA & PHERA) -->
+        <article class="event-card mughal-arch-card reveal-on-scroll">
+          <span class="arch-butterfly" aria-hidden="true">🦋</span>
+          <div class="arch-inner">
+            <div class="event-illustration">
+              <img src="images/fn-wedding.png" alt="A Royal Ever After Varmala and Phera" class="event-program-img" />
+            </div>
+
+            <h3 class="event-title">A Royal Ever After</h3>
+            <p class="event-subtitle-tag">VARMALA &amp; PHERA</p>
+            <p class="event-day"><span class="day-badge">DAY 02 • SATURDAY</span></p>
+            <div class="event-meta">
+              <p><span class="meta-icon">📅</span> 20 FEBRUARY 2027</p>
+              <p><span class="meta-icon">🕒</span> 6:00 pm onwards</p>
+              <p><span class="meta-icon">📍</span> The Heritage Mandap</p>
+            </div>
+            <p class="dress-code-label">DRESS CODE</p>
+            <p class="dress-code-value">Traditional wedding couture</p>
+            <button class="map-btn" type="button" data-event="A Royal Ever After (Varmala & Phera)" data-venue="The Heritage Mandap">
+              <span>🗺️</span> VIEW ON MAP
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 7. COUNTDOWN TIMER — "OUR FOREVER" -->
+    <section class="countdown-section reveal-on-scroll" id="countdown">
+      <p class="section-eyebrow">COUNTING DOWN TO</p>
+      <h2 class="section-script-title">Our Forever</h2>
+
+      <div class="countdown-garland-wrap">
+        <div class="garland-roses" aria-hidden="true">
+          <span>🌸</span><span class="rose-main">🌺</span><span>🌸</span>
+        </div>
+        <div class="countdown-grid">
+          <div class="countdown-arch">
+            <span class="cd-num" id="cdDays">00</span>
+            <span class="cd-label">DAYS</span>
+          </div>
+          <div class="countdown-arch">
+            <span class="cd-num" id="cdHours">00</span>
+            <span class="cd-label">HOURS</span>
+          </div>
+          <div class="countdown-arch">
+            <span class="cd-num" id="cdMinutes">00</span>
+            <span class="cd-label">MINUTES</span>
+          </div>
+          <div class="countdown-arch">
+            <span class="cd-num" id="cdSeconds">00</span>
+            <span class="cd-label">SECONDS</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="countdown-tagline">Until we say "I do"</p>
+    </section>
+
+    <!-- 8. PHOTO GALLERY — "OUR MOMENTS" -->
+    <section class="gallery-section reveal-on-scroll" id="moments">
+      <p class="section-eyebrow">CAPTURED IN LOVE</p>
+      <h2 class="section-script-title">Our Moments</h2>
+
+      <div class="ornate-gallery-wrap">
+        <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Previous photo">‹</button>
+
+        <div class="ornate-sage-frame">
+          <div class="frame-pearl-border">
+            <div class="gallery-viewport">
+              <img src="images/couple-1.jpg" alt="Ridhi and Bhavesh Moment 1" class="gallery-slide active" />
+              <img src="images/couple-2.jpg" alt="Ridhi and Bhavesh Moment 2" class="gallery-slide" />
+              <img src="images/couple-3.jpg" alt="Ridhi and Bhavesh Moment 3" class="gallery-slide" />
+            </div>
+          </div>
+          <div class="frame-bottom-gem" aria-hidden="true">✦</div>
+        </div>
+
+        <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Next photo">›</button>
+      </div>
+
+      <div class="gallery-dots" id="galleryDots">
+        <button class="dot active" data-index="0" aria-label="Slide 1"></button>
+        <button class="dot" data-index="1" aria-label="Slide 2"></button>
+        <button class="dot" data-index="2" aria-label="Slide 3"></button>
+      </div>
+    </section>
+
+    <!-- 9. RSVP SECTION — "WILL YOU JOIN US?" -->
+    <section class="rsvp-section reveal-on-scroll" id="rsvp">
+      <div class="mini-arches-strip" aria-hidden="true">
+        <span class="mini-arch">💛</span>
+        <span class="mini-arch">🎶</span>
+        <span class="mini-arch">🎪</span>
+        <span class="mini-arch">💍</span>
+      </div>
+      <p class="forever-starts">Forever starts here</p>
+
+      <p class="section-eyebrow">KINDLY REPLY BY 10 JANUARY 2027</p>
+      <h2 class="section-script-title">Will You Join Us?</h2>
+      <p class="rsvp-sub">Your presence would make our day complete.</p>
+
+      <form id="rsvpForm" class="rsvp-form" novalidate>
+        <div class="form-group">
+          <label for="guestName">YOUR NAME</label>
+          <input type="text" id="guestName" name="guestName" placeholder="Full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="guestPhone">PHONE NUMBER (OPTIONAL)</label>
+          <input type="tel" id="guestPhone" name="guestPhone" placeholder="+91 98765 43210" />
+        </div>
+
+        <div class="form-group">
+          <label>WILL YOU BE THERE?</label>
+          <div class="attendance-toggle" role="radiogroup" aria-label="Attendance">
+            <button type="button" class="attend-btn active" data-value="Joyfully accept">Joyfully accept</button>
+            <button type="button" class="attend-btn" data-value="Regretfully decline">Regretfully decline</button>
+          </div>
+          <input type="hidden" id="attendanceValue" name="attendance" value="Joyfully accept" />
+        </div>
+
+        <div class="form-group" id="guestsCountGroup">
+          <label for="guestCount">NUMBER OF GUESTS</label>
+          <input type="number" id="guestCount" name="guestCount" min="1" max="15" value="1" />
+        </div>
+
+        <div class="form-group">
+          <label for="guestMessage">A MESSAGE FOR US (OPTIONAL)</label>
+          <textarea id="guestMessage" name="guestMessage" rows="3" placeholder="Your blessings &amp; wishes..."></textarea>
+        </div>
+
+        <button type="submit" class="send-rsvp-btn">SEND RSVP</button>
+      </form>
+
+      <div id="rsvpConfirmation" class="rsvp-confirmation hidden">
+        <p class="confirm-title">Thank you for your RSVP! 🌸</p>
+        <p class="confirm-body" id="rsvpConfirmText"></p>
+        <button type="button" id="editRsvpBtn" class="edit-rsvp-link">Update response</button>
+      </div>
+    </section>
+
+    <!-- 10. THANK YOU & INTERACTIVE BUTTERFLY BLESSING FOOTER -->
+    <footer class="thankyou-footer" id="thank-you">
+      <div class="thankyou-content reveal-on-scroll">
+        <p class="section-eyebrow">WITH LOVE &amp; GRATITUDE</p>
+        <h2 class="section-script-title thankyou-title">Thank You</h2>
+        <p class="thankyou-copy">
+          For your love and blessings.<br />
+          Our celebration will not be complete without you.
+        </p>
+
+        <p class="with-love-label">With love,</p>
+        <h3 class="footer-names">Ridhi &amp; Bhavesh</h3>
+        <p class="footer-families">&amp; Our Families</p>
+
+        <p class="blessing-eyebrow">LEAVE US A BLESSING</p>
+        <button id="sendBlessingBtn" class="blessing-btn" type="button">
+          <span>🦋</span> SEND A BLESSING
+        </button>
+        <p class="blessing-hint">A butterfly will carry it up to us.</p>
+        <p class="blessing-counter" id="blessingCounter"></p>
+      </div>
+
+      <!-- Flying Butterflies Layer -->
+      <div class="butterflies-layer" id="butterfliesLayer" aria-hidden="true"></div>
+
+      <!-- Bottom Courtyard Fountain Backdrop -->
+      <div class="footer-courtyard-art">
+        <img src="images/courtyard-bg.jpg" alt="Palace Courtyard Fountain" class="courtyard-img" />
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- VENUE MAP MODAL -->
+  <div id="mapModal" class="map-modal hidden" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+    <div class="map-modal-card">
+      <button id="closeMapModal" class="close-modal-btn" type="button" aria-label="Close">✕</button>
+      <p class="section-eyebrow">EVENT LOCATION</p>
+      <h3 id="mapModalTitle" class="modal-script-title">Venue</h3>
+      <p id="mapModalVenue" class="modal-venue-text"></p>
+      <p class="modal-note">Venue address &amp; Google Maps link can be customized in <code>script.js</code>.</p>
+      <a id="openGoogleMapsLink" class="sage-pill-btn" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+        OPEN GOOGLE MAPS
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
