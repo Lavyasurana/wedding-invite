@@ -74,8 +74,13 @@ body.locked {
 }
 
 @keyframes shimmerSweep {
-  0% { background-position: 0% 0%; }
-  100% { background-position: 200% 0%; }
+  0% {
+    background-position: 0% 0%;
+  }
+
+  100% {
+    background-position: 200% 0%;
+  }
 }
 
 /* ==========================================================================
@@ -204,14 +209,12 @@ body.locked {
   width: 52%;
   background:
     radial-gradient(ellipse at 50% 25%, rgba(255, 253, 248, 0.6), transparent 68%),
-    repeating-linear-gradient(
-      90deg,
+    repeating-linear-gradient(90deg,
       #FAF5EC 0px,
       #EADAC7 18px,
       #FFFDF9 36px,
       #DFC9B4 56px,
-      #F7EFE3 78px
-    );
+      #F7EFE3 78px);
   box-shadow: inset 0 0 80px rgba(85, 65, 45, 0.18);
   transition: transform 4.6s cubic-bezier(0.25, 0.1, 0.25, 1);
   will-change: transform;
@@ -223,12 +226,10 @@ body.locked {
   top: 0;
   bottom: 0;
   width: 8px;
-  background: repeating-linear-gradient(
-    180deg,
-    rgba(198, 164, 108, 0.45) 0px,
-    rgba(255, 250, 238, 0.7) 8px,
-    rgba(168, 137, 85, 0.4) 16px
-  );
+  background: repeating-linear-gradient(180deg,
+      rgba(198, 164, 108, 0.45) 0px,
+      rgba(255, 250, 238, 0.7) 8px,
+      rgba(168, 137, 85, 0.4) 16px);
 }
 
 .curtain-left {
@@ -237,7 +238,9 @@ body.locked {
   border-right: 1px solid rgba(198, 164, 108, 0.38);
 }
 
-.curtain-left::after { right: 0; }
+.curtain-left::after {
+  right: 0;
+}
 
 .curtain-right {
   right: 0;
@@ -245,7 +248,9 @@ body.locked {
   border-left: 1px solid rgba(198, 164, 108, 0.38);
 }
 
-.curtain-right::after { left: 0; }
+.curtain-right::after {
+  left: 0;
+}
 
 .curtain-overlay.parted .curtain-left {
   transform: translateX(-16%) scaleX(0.22) skewY(-2deg);
@@ -396,8 +401,13 @@ body.locked {
 }
 
 @keyframes auroraDrift {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(22px, -18px) scale(1.08); }
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(22px, -18px) scale(1.08);
+  }
 }
 
 .bg-floral-orb {
@@ -408,8 +418,13 @@ body.locked {
 }
 
 @keyframes floralSway {
-  0% { transform: translateY(0) rotate(-3deg); }
-  100% { transform: translateY(-10px) rotate(3deg); }
+  0% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  100% {
+    transform: translateY(-10px) rotate(3deg);
+  }
 }
 
 .shimmer-mote {
@@ -423,8 +438,17 @@ body.locked {
 }
 
 @keyframes moteFloat {
-  0%, 100% { opacity: 0; transform: translateY(0) scale(0.7); }
-  50% { opacity: 0.55; transform: translateY(-22px) scale(1.15); }
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.7);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: translateY(-22px) scale(1.15);
+  }
 }
 
 .ambient-petal {
@@ -438,10 +462,23 @@ body.locked {
 }
 
 @keyframes ambientPetalDrift {
-  0% { transform: translate(0, -16px) rotate(0deg); opacity: 0; }
-  20% { opacity: 0.5; }
-  80% { opacity: 0.45; }
-  100% { transform: translate(30px, 140px) rotate(220deg); opacity: 0; }
+  0% {
+    transform: translate(0, -16px) rotate(0deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.5;
+  }
+
+  80% {
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: translate(30px, 140px) rotate(220deg);
+    opacity: 0;
+  }
 }
 
 /* Common Typography & Primary Buttons */
@@ -504,8 +541,15 @@ body.locked {
 }
 
 @keyframes btnShine {
-  0%, 70% { left: -75%; }
-  100% { left: 135%; }
+
+  0%,
+  70% {
+    left: -75%;
+  }
+
+  100% {
+    left: 135%;
+  }
 }
 
 /* Ornate Royal Lotus Divider */
@@ -561,13 +605,11 @@ body.locked {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(250, 247, 240, 0.2) 0%,
-    rgba(250, 247, 240, 0.1) 52%,
-    rgba(250, 247, 240, 0.78) 90%,
-    #FAF7F0 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(250, 247, 240, 0.2) 0%,
+      rgba(250, 247, 240, 0.1) 52%,
+      rgba(250, 247, 240, 0.78) 90%,
+      #FAF7F0 100%);
   pointer-events: none;
 }
 
@@ -646,8 +688,15 @@ body.locked {
 }
 
 @keyframes gentleBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
 }
 
 .petals-layer {
@@ -668,10 +717,23 @@ body.locked {
 }
 
 @keyframes fallPetal {
-  0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
-  10% { opacity: 0.7; }
-  90% { opacity: 0.55; }
-  100% { transform: translateY(105vh) translateX(36px) rotate(300deg); opacity: 0; }
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.7;
+  }
+
+  90% {
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: translateY(105vh) translateX(36px) rotate(300deg);
+    opacity: 0;
+  }
 }
 
 /* ==========================================================================
@@ -712,8 +774,13 @@ body.locked {
 }
 
 @keyframes swayGentle {
-  from { transform: rotate(-1.2deg); }
-  to { transform: rotate(1.2deg); }
+  from {
+    transform: rotate(-1.2deg);
+  }
+
+  to {
+    transform: rotate(1.2deg);
+  }
 }
 
 .mughal-arch-card {
@@ -738,9 +805,19 @@ body.locked {
 }
 
 @keyframes archGoldSweep {
-  0% { transform: translateX(-120%); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: translateX(120%); opacity: 0; }
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
 }
 
 .arch-svg-frame {
@@ -943,21 +1020,34 @@ body.locked {
 .scratch-hint {
   position: absolute;
   z-index: 4;
-  bottom: 58px;
+  top: 46%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 5px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(36, 75, 59, 0.36);
+  border: 1px solid rgba(250, 247, 240, 0.52);
+  backdrop-filter: blur(4px);
   pointer-events: none;
-  color: var(--ivory);
+  color: #FAF7F0;
   font-family: var(--font-sans);
   font-size: 0.64rem;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
   transition: opacity 0.3s ease;
+  animation: hintPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.05); }
 }
 
 .scratch-confetti {
@@ -978,8 +1068,15 @@ body.locked {
 }
 
 @keyframes confettiBurst {
-  0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
-  100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot)); opacity: 0; }
+  0% {
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot));
+    opacity: 0;
+  }
 }
 
 .scratch-caption {
@@ -1028,8 +1125,15 @@ body.locked {
 }
 
 @keyframes butterflyFlutter {
-  0%, 100% { transform: rotate(10deg) scale(1); }
-  50% { transform: rotate(2deg) scale(1.08) translateY(-4px); }
+
+  0%,
+  100% {
+    transform: rotate(10deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(2deg) scale(1.08) translateY(-4px);
+  }
 }
 
 .event-program-img {
@@ -1046,8 +1150,15 @@ body.locked {
 }
 
 @keyframes floatGentle {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 .event-card {
@@ -1065,8 +1176,15 @@ body.locked {
 }
 
 @keyframes chapterGlowPulse {
-  0% { opacity: 0.72; transform: scale(0.98); }
-  100% { opacity: 1; transform: scale(1.02); }
+  0% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
 }
 
 .event-card[data-theme="haldi"]::before {
@@ -1146,28 +1264,74 @@ body.locked {
 }
 
 @keyframes particleFloatDown {
-  0% { transform: translate(0, -24px) rotate(0deg); opacity: 0; }
-  20% { opacity: 0.7; }
-  80% { opacity: 0.6; }
-  100% { transform: translate(24px, 150px) rotate(220deg); opacity: 0; }
+  0% {
+    transform: translate(0, -24px) rotate(0deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.7;
+  }
+
+  80% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translate(24px, 150px) rotate(220deg);
+    opacity: 0;
+  }
 }
 
 @keyframes particleRiseUp {
-  0% { transform: translate(0, 30px) scale(0.7); opacity: 0; }
-  25% { opacity: 0.85; }
-  80% { opacity: 0.6; }
-  100% { transform: translate(-16px, -130px) scale(1.2); opacity: 0; }
+  0% {
+    transform: translate(0, 30px) scale(0.7);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0.85;
+  }
+
+  80% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translate(-16px, -130px) scale(1.2);
+    opacity: 0;
+  }
 }
 
 @keyframes bokehTwinkle {
-  0%, 100% { transform: scale(0.6); opacity: 0.15; }
-  50% { transform: scale(1.35); opacity: 0.85; }
+
+  0%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.15;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: 0.85;
+  }
 }
 
-.event-card[data-theme="haldi"] { filter: drop-shadow(0 14px 30px rgba(217, 155, 38, 0.14)); }
-.event-card[data-theme="sangeet"] { filter: drop-shadow(0 14px 30px rgba(232, 201, 192, 0.28)); }
-.event-card[data-theme="mehendi"] { filter: drop-shadow(0 14px 30px rgba(36, 75, 59, 0.14)); }
-.event-card[data-theme="wedding"] { filter: drop-shadow(0 14px 30px rgba(198, 164, 108, 0.22)); }
+.event-card[data-theme="haldi"] {
+  filter: drop-shadow(0 14px 30px rgba(217, 155, 38, 0.14));
+}
+
+.event-card[data-theme="sangeet"] {
+  filter: drop-shadow(0 14px 30px rgba(232, 201, 192, 0.28));
+}
+
+.event-card[data-theme="mehendi"] {
+  filter: drop-shadow(0 14px 30px rgba(36, 75, 59, 0.14));
+}
+
+.event-card[data-theme="wedding"] {
+  filter: drop-shadow(0 14px 30px rgba(198, 164, 108, 0.22));
+}
 
 .event-title {
   font-family: var(--font-script);
@@ -1312,8 +1476,15 @@ body.locked {
 }
 
 @keyframes cdPop {
-  0% { transform: scale(1.14); color: var(--antique-gold); }
-  100% { transform: scale(1); color: var(--emerald); }
+  0% {
+    transform: scale(1.14);
+    color: var(--antique-gold);
+  }
+
+  100% {
+    transform: scale(1);
+    color: var(--emerald);
+  }
 }
 
 .cd-label {
@@ -1488,8 +1659,13 @@ body.locked {
   font-size: 1.6rem;
 }
 
-.lightbox-prev { left: 16px; }
-.lightbox-next { right: 16px; }
+.lightbox-prev {
+  left: 16px;
+}
+
+.lightbox-next {
+  right: 16px;
+}
 
 .lightbox-close:hover,
 .lightbox-nav:hover {
@@ -1802,10 +1978,23 @@ body.locked {
 }
 
 @keyframes flyUp {
-  0% { transform: translate(-50%, 0) scale(0.75) rotate(-8deg); opacity: 0; }
-  15% { opacity: 1; }
-  50% { transform: translate(calc(-50% + var(--drift, 30px)), -150px) scale(1.15) rotate(10deg); }
-  100% { transform: translate(calc(-50% - var(--drift, 30px)), -360px) scale(0.85) rotate(-12deg); opacity: 0; }
+  0% {
+    transform: translate(-50%, 0) scale(0.75) rotate(-8deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate(calc(-50% + var(--drift, 30px)), -150px) scale(1.15) rotate(10deg);
+  }
+
+  100% {
+    transform: translate(calc(-50% - var(--drift, 30px)), -360px) scale(0.85) rotate(-12deg);
+    opacity: 0;
+  }
 }
 
 .footer-courtyard-art {
@@ -1966,6 +2155,7 @@ body.locked {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
