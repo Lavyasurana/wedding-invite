@@ -393,7 +393,7 @@ function initSaveTheDateICS() {
       'DTSTART:20270219T053000Z',
       'DTEND:20270220T180000Z',
       'SUMMARY:Ridhi & Bhavesh Wedding Celebrations',
-      'DESCRIPTION:Haldi Hues (19 Feb 11am), The Sangeet Filmfare (19 Feb 7pm), Mehendi (20 Feb 10am), A Royal Ever After Varmala & Phera (20 Feb 6pm).',
+      'DESCRIPTION:Haldi Hues (19 Feb 11am), The Sangeet Filmfare (19 Feb 7pm), Riots of Games Carnival (20 Feb 10am), A Royal Ever After Varmala & Phera (20 Feb 6pm).',
       'LOCATION:Wedding Venue',
       'END:VEVENT',
       'END:VCALENDAR',
