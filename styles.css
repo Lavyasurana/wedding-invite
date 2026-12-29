@@ -1333,9 +1333,10 @@ body.locked {
 }
 
 .dress-palette-img {
-  width: 220px;
-  max-width: 80%;
+  width: 128px;
+  max-width: 48%;
   height: auto;
+  object-fit: contain;
   display: block;
   margin: 4px auto 0;
   mix-blend-mode: multiply;
