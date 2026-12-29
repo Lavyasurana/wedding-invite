@@ -805,12 +805,22 @@ body.locked {
   padding: 66px 26px 38px;
 }
 
-.shloka-title {
+.sacred-invocations {
+  margin-bottom: 18px;
+}
+
+.invocation-line {
   font-family: var(--font-serif);
   font-size: 1.08rem;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--emerald);
-  margin-bottom: 6px;
+  line-height: 1.75;
+}
+
+.invocation-line:first-child {
+  font-weight: 600;
+  color: var(--antique-gold);
 }
 
 .shloka-verse {
