@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -8,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body class="locked">
 
   <!-- =========================================================
@@ -47,7 +48,8 @@
       <span class="pill-icon" id="autoScrollIcon">▶</span>
       <span class="pill-label">AUTO-SCROLL</span>
     </button>
-    <button id="musicToggleBtn" class="floating-circle" type="button" aria-label="Toggle background music" title="Toggle Instrumental Music">
+    <button id="musicToggleBtn" class="floating-circle" type="button" aria-label="Toggle background music"
+      title="Toggle Instrumental Music">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
         <path d="M9 18V5l12-2v13" />
         <circle cx="6" cy="18" r="3" />
@@ -184,7 +186,8 @@
         <div class="scratch-confetti" id="scratchConfetti" aria-hidden="true"></div>
 
         <div class="scratch-hint" id="scratchHint">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"
+            aria-hidden="true">
             <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6l2.1-2.1" />
           </svg>
           <span>Scratch gently</span>
@@ -295,7 +298,8 @@
             </div>
             <p class="dress-code-label">DRESS CODE</p>
             <p class="dress-code-value">Traditional wedding couture</p>
-            <button class="map-btn" type="button" data-event="A Royal Ever After (Varmala & Phera)" data-venue="The Heritage Mandap">
+            <button class="map-btn" type="button" data-event="A Royal Ever After (Varmala & Phera)"
+              data-venue="The Heritage Mandap">
               <span class="meta-svg" data-icon="map"></span> VIEW ON MAP
             </button>
           </div>
@@ -333,35 +337,42 @@
       <p class="countdown-tagline">Until we say "I do"</p>
     </section>
 
-    <!-- 8. EDITORIAL WEDDING ALBUM — "OUR MOMENTS" -->
+    <!-- 8. SINGLE-IMAGE ORNATE ALBUM — "OUR MOMENTS" -->
     <section class="gallery-section reveal-on-scroll" id="moments">
       <p class="section-eyebrow">CAPTURED IN LOVE</p>
       <h2 class="section-script-title">Our Moments</h2>
-      <p class="album-hint">Tap any portrait to view full screen</p>
+      <p class="album-hint">Tap the photo to view next moment</p>
 
-      <div class="editorial-album-grid">
-        <figure class="album-piece album-featured" data-index="0" tabindex="0" role="button" aria-label="View portrait 1 full screen">
-          <div class="album-mat">
-            <img src="images/couple-1.jpg" alt="Ridhi and Bhavesh — Sacred Steps" loading="lazy" />
+      <div class="ornate-gallery-wrap">
+        <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Previous photo">‹</button>
+
+        <div class="bold-ornate-frame" id="galleryFrame" role="button" tabindex="0" aria-label="Click photo for next moment">
+          <div class="frame-crest-top" aria-hidden="true">
+            <svg viewBox="0 0 110 34" width="94" height="28">
+              <ellipse cx="26" cy="17" rx="13" ry="5" transform="rotate(-18 26 17)" fill="#A8AD91" />
+              <ellipse cx="84" cy="17" rx="13" ry="5" transform="rotate(18 84 17)" fill="#A8AD91" />
+              <circle cx="55" cy="17" r="11" fill="#E8C9C0" stroke="#C6A46C" stroke-width="1.2" />
+              <circle cx="55" cy="17" r="4.5" fill="#FAF7F0" />
+            </svg>
           </div>
-          <figcaption class="album-caption">Golden Hour Promises</figcaption>
-        </figure>
-
-        <div class="album-secondary-col">
-          <figure class="album-piece album-companion" data-index="1" tabindex="0" role="button" aria-label="View portrait 2 full screen">
-            <div class="album-mat">
-              <img src="images/couple-2.jpg" alt="Ridhi and Bhavesh — Palace Colonnade" loading="lazy" />
+          <div class="frame-pearl-inner">
+            <div class="gallery-viewport">
+              <img src="images/couple-1.jpg" alt="Ridhi and Bhavesh — Sacred Steps" class="gallery-slide active" data-caption="Golden Hour Promises" />
+              <img src="images/couple-2.jpg" alt="Ridhi and Bhavesh — Palace Colonnade" class="gallery-slide" data-caption="Royal Heritage" />
+              <img src="images/couple-3.jpg" alt="Ridhi and Bhavesh — Courtyard Joy" class="gallery-slide" data-caption="Forever Begins" />
             </div>
-            <figcaption class="album-caption">Royal Heritage</figcaption>
-          </figure>
-
-          <figure class="album-piece album-companion" data-index="2" tabindex="0" role="button" aria-label="View portrait 3 full screen">
-            <div class="album-mat">
-              <img src="images/couple-3.jpg" alt="Ridhi and Bhavesh — Courtyard Joy" loading="lazy" />
-            </div>
-            <figcaption class="album-caption">Forever Begins</figcaption>
-          </figure>
+          </div>
+          <div class="frame-crest-bottom" aria-hidden="true">✦</div>
         </div>
+
+        <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Next photo">›</button>
+      </div>
+
+      <p class="single-photo-caption" id="singlePhotoCaption">Golden Hour Promises</p>
+      <div class="gallery-dots" id="galleryDots">
+        <button class="dot active" data-index="0" aria-label="Photo 1"></button>
+        <button class="dot" data-index="1" aria-label="Photo 2"></button>
+        <button class="dot" data-index="2" aria-label="Photo 3"></button>
       </div>
     </section>
 
@@ -400,7 +411,8 @@
 
           <div class="form-group">
             <label for="guestMessage">A MESSAGE FOR US (OPTIONAL)</label>
-            <textarea id="guestMessage" name="guestMessage" rows="3" placeholder="Your blessings &amp; wishes..."></textarea>
+            <textarea id="guestMessage" name="guestMessage" rows="3"
+              placeholder="Your blessings &amp; wishes..."></textarea>
           </div>
 
           <button type="submit" class="send-rsvp-btn">SEND RSVP</button>
@@ -431,7 +443,8 @@
 
         <div class="blessing-box">
           <p class="blessing-eyebrow">LEAVE US A BLESSING</p>
-          <input type="text" id="blessingInput" class="blessing-input" maxlength="120" placeholder="Write a short blessing for the couple (optional)" />
+          <input type="text" id="blessingInput" class="blessing-input" maxlength="120"
+            placeholder="Write a short blessing for the couple (optional)" />
           <button id="sendBlessingBtn" class="blessing-btn" type="button">
             <span class="blessing-btn-icon" aria-hidden="true"></span>
             <span>SEND A BLESSING</span>
@@ -452,7 +465,8 @@
   </main>
 
   <!-- FULL-SCREEN ALBUM LIGHTBOX -->
-  <div id="albumLightbox" class="album-lightbox hidden" role="dialog" aria-modal="true" aria-label="Wedding Album Lightbox">
+  <div id="albumLightbox" class="album-lightbox hidden" role="dialog" aria-modal="true"
+    aria-label="Wedding Album Lightbox">
     <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close lightbox">✕</button>
     <button id="lightboxPrev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">‹</button>
     <figure class="lightbox-figure">
@@ -471,7 +485,8 @@
       <h3 id="mapModalTitle" class="modal-script-title">Venue</h3>
       <p id="mapModalVenue" class="modal-venue-text"></p>
       <p class="modal-note">Venue address &amp; Google Maps link can be customized in <code>script.js</code>.</p>
-      <a id="openGoogleMapsLink" class="emerald-pill-btn" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+      <a id="openGoogleMapsLink" class="emerald-pill-btn" href="https://maps.google.com" target="_blank"
+        rel="noopener noreferrer">
         OPEN GOOGLE MAPS
       </a>
     </div>
@@ -479,4 +494,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>

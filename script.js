@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScratchHeart();
   initSaveTheDateICS();
   initCountdown();
-  initEditorialLightbox();
+  initSinglePhotoGallery();
   initRSVP();
   initMapModal();
   initBlessings();
@@ -447,68 +447,40 @@ function initCountdown() {
 }
 
 /* --------------------------------------------------------------------------
-   8. EDITORIAL WEDDING ALBUM LIGHTBOX
+   8. SINGLE-IMAGE CLICK-TO-NEXT ORNATE GALLERY
    -------------------------------------------------------------------------- */
-function initEditorialLightbox() {
-  const pieces = document.querySelectorAll('.album-piece');
-  const lightbox = document.getElementById('albumLightbox');
-  const imgEl = document.getElementById('lightboxImg');
-  const capEl = document.getElementById('lightboxCaption');
-  const countEl = document.getElementById('lightboxCounter');
-  const closeBtn = document.getElementById('lightboxClose');
-  const prevBtn = document.getElementById('lightboxPrev');
-  const nextBtn = document.getElementById('lightboxNext');
-  if (!pieces.length || !lightbox) return;
-
-  const items = Array.from(pieces).map((p) => ({
-    src: p.querySelector('img').getAttribute('src'),
-    alt: p.querySelector('img').getAttribute('alt'),
-    caption: p.querySelector('.album-caption')?.textContent || '',
-  }));
+function initSinglePhotoGallery() {
+  const frame = document.getElementById('galleryFrame');
+  const slides = document.querySelectorAll('.gallery-slide');
+  const dots = document.querySelectorAll('#galleryDots .dot');
+  const captionEl = document.getElementById('singlePhotoCaption');
+  const prevBtn = document.getElementById('galleryPrev');
+  const nextBtn = document.getElementById('galleryNext');
+  if (!frame || !slides.length) return;
 
   let current = 0;
 
-  function show(index) {
-    current = (index + items.length) % items.length;
-    imgEl.src = items[current].src;
-    imgEl.alt = items[current].alt;
-    capEl.textContent = items[current].caption;
-    countEl.textContent = `${current + 1} / ${items.length}`;
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    if (captionEl) {
+      captionEl.textContent = slides[current].dataset.caption || '';
+    }
   }
 
-  function open(index) {
-    show(index);
-    lightbox.classList.remove('hidden');
-  }
-
-  function close() {
-    lightbox.classList.add('hidden');
-  }
-
-  pieces.forEach((p) => {
-    const idx = Number(p.dataset.index || 0);
-    p.addEventListener('click', () => open(idx));
-    p.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        open(idx);
-      }
-    });
+  frame.addEventListener('click', () => showSlide(current + 1));
+  frame.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      showSlide(current + 1);
+    }
   });
 
-  closeBtn?.addEventListener('click', close);
-  prevBtn?.addEventListener('click', () => show(current - 1));
-  nextBtn?.addEventListener('click', () => show(current + 1));
-
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) close();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (lightbox.classList.contains('hidden')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') show(current - 1);
-    if (e.key === 'ArrowRight') show(current + 1);
+  prevBtn?.addEventListener('click', () => showSlide(current - 1));
+  nextBtn?.addEventListener('click', () => showSlide(current + 1));
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => showSlide(Number(dot.dataset.index)));
   });
 }
 
