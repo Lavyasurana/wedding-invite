@@ -1329,7 +1329,29 @@ body.locked {
   font-size: 0.62rem;
   letter-spacing: 0.24em;
   color: var(--charcoal-muted);
-  margin-bottom: 2px;
+  margin-bottom: 10px;
+}
+
+.dress-swatch-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.dress-swatch-arch {
+  display: inline-block;
+  width: 24px;
+  height: 44px;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 3px 8px rgba(51, 46, 41, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition: transform 0.25s ease;
+}
+
+.dress-swatch-arch:hover {
+  transform: translateY(-3px);
 }
 
 .dress-code-value {
